@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인 및 회원가입</title>
+
+    <style>
+        h1 {
+            text-align: center;
+        }
+
+        #loginForm, #signupForm {
+            width: 400px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        #loginForm div, #signupForm div {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: inline-block;
+            width: 100px;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 5px;
+            width: 180px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        #loginBtn, #signupBtn {
+            background-color: #4CAF50;
+        }
+
+        #loginBtn:hover, #signupBtn:hover {
+            background-color: #45a049;
+        }
+
+        #goSignup, #goLogin {
+            background-color: #2196F3;
+        }
+
+        #goSignup:hover, #goLogin:hover {
+            background-color: #1976D2;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 로그인 화면 -->
+    <h1>로그인</h1>
+
+    <form id="loginForm">
+        <div>
+            <label for="loginId">아이디:</label>
+            <input type="text" id="loginId"
+                   placeholder="아이디 입력">
+        </div>
+
+        <div>
+            <label for="loginPw">비밀번호:</label>
+            <input type="password" id="loginPw"
+                   placeholder="비밀번호 입력">
+        </div>
+
+        <button type="button" id="loginBtn">로그인</button>
+        <button type="button" id="goSignup">회원가입</button>
+    </form>
+
+    <!-- 회원가입 화면 -->
+    <h1 id="signupTitle" class="hidden">회원가입</h1>
+
+    <form id="signupForm" class="hidden">
+
+        <div>
+            <label for="signupId">아이디:</label>
+            <input type="text" id="signupId"
+                   placeholder="아이디 입력">
+        </div>
+
+        <div>
+            <label for="signupPw">비밀번호:</label>
+            <input type="password" id="signupPw"
+                   placeholder="비밀번호 입력">
+        </div>
+
+        <div>
+            <label for="checkPw">비밀번호 확인:</label>
+            <input type="password" id="checkPw"
+                   placeholder="비밀번호 재입력">
+        </div>
+
+        <div>
+            <label for="userName">이름:</label>
+            <input type="text" id="userName"
+                   placeholder="이름 입력">
+        </div>
+
+        <button type="button" id="signupBtn">
+            가입하기
+        </button>
+
+        <button type="button" id="goLogin">
+            로그인 화면으로
+        </button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        // 화면 전환 요소
+        const loginForm = document.getElementById("loginForm");
+        const signupForm = document.getElementById("signupForm");
+        const signupTitle = document.getElementById("signupTitle");
+        const message = document.getElementById("message");
+
+        // 회원가입 화면으로 이동
+        document.getElementById("goSignup").onclick = function() {
+            loginForm.classList.add("hidden");
+            signupForm.classList.remove("hidden");
+            signupTitle.classList.remove("hidden");
+
+            document.querySelector("body > h1").classList.add("hidden");
+            message.textContent = "";
+        };
+
+        // 로그인 화면으로 이동
+        document.getElementById("goLogin").onclick = function() {
+            signupForm.classList.add("hidden");
+            signupTitle.classList.add("hidden");
+
+            loginForm.classList.remove("hidden");
+            document.querySelector("body > h1").classList.remove("hidden");
+
+            message.textContent = "";
+        };
+
+        // 회원가입 기능
+        document.getElementById("signupBtn").onclick = function() {
+
+            const id = document.getElementById("signupId").value.trim();
+            const pw = document.getElementById("signupPw").value;
+            const checkPw = document.getElementById("checkPw").value;
+            const name = document.getElementById("userName").value.trim();
+
+            // 빈칸 검사
+            if (id === "" || pw === "" ||
+                checkPw === "" || name === "") {
+
+                alert("모든 항목을 입력해주세요.");
+                return;
+            }
+
+            // 비밀번호 일치 검사
+            if (pw !== checkPw) {
+                alert("비밀번호가 일치하지 않습니다.");
+                return;
+            }
+
+            // 기존 회원 정보 가져오기
+            let users = JSON.parse(
+                localStorage.getItem("users") || "[]"
+            );
+
+            // 아이디 중복 검사
+            if (users.some(user => user.id === id)) {
+                alert("이미 사용 중인 아이디입니다.");
+                return;
+            }
+
+            // 회원 정보 저장
+            users.push({
+                id: id,
+                pw: pw,
+                name: name
+            });
+
+            localStorage.setItem(
+                "users",
+                JSON.stringify(users)
+            );
+
+            alert("회원가입이 완료되었습니다!");
+
+            // 입력창 초기화
+            document.getElementById("signupId").value = "";
+            document.getElementById("signupPw").value = "";
+            document.getElementById("checkPw").value = "";
+            document.getElementById("userName").value = "";
+
+            // 로그인 화면으로 이동
+            document.getElementById("goLogin").click();
+        };
+
+        // 로그인 기능
+        document.getElementById("loginBtn").onclick = function() {
+
+            const id = document.getElementById("loginId").value.trim();
+            const pw = document.getElementById("loginPw").value;
+
+            let users = JSON.parse(
+                localStorage.getItem("users") || "[]"
+            );
+
+            const user = users.find(function(user) {
+                return user.id === id && user.pw === pw;
+            });
+
+            if (user) {
+                alert(user.name + "님 로그인 성공!");
+            } else {
+                alert("아이디 또는 비밀번호가 틀렸습니다.");
+            }
+        };
+    </script>
+
+</body>
+</html>
+"# report" 
