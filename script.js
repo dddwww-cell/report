@@ -1,4 +1,5 @@
 $(function () {
+  let chart = null;
   let books = [];
   let nextId = 1;
   let currentFilter = "all";
@@ -11,7 +12,20 @@ $(function () {
   function hideState() {
     $("#state-box").removeClass().hide();
   }
-
+  // 외부 라이브러리: Chart.js로 상태별 권수 표시
+  function updateChart() {
+    const labels = ["읽고 싶음", "읽는 중", "완독"];
+    const counts = labels.map(s => books.filter(b => b.status === s).length);
+    if (chart) {
+      chart.data.datasets[0].data = counts;
+      chart.update();
+      return;
+    }
+    chart = new Chart($("#statusChart"), {
+      type: "doughnut",
+      data: { labels, datasets: [{ data: counts, backgroundColor: ["#74c0fc", "#ffd43b", "#69db7c"] }] }
+    });
+  }
   function render() {
     const $list = $("#book-list").empty();
     const filtered = books.filter(
@@ -29,6 +43,10 @@ $(function () {
         .append($("<button>").addClass("delete").text("삭제"))
         .appendTo($list);
     });
+    $list.children("li").hide().each(function (i) {
+      $(this).delay(i * 80).fadeIn(300);   // 순서대로 나타나는 효과
+    });
+    updateChart();
   }
 
   // 비동기 통신: fetch로 JSON 조회
@@ -62,11 +80,16 @@ $(function () {
     setTimeout(hideState, 1500);
   });
 
-  $("#book-list").on("click", ".delete", function () {
-    const id = $(this).closest("li").data("id");
-    books = books.filter(b => b.id !== id);
-    render();
-  });
+$("#book-list").on("click", ".delete", function () {
+  const $li = $(this).closest("li");
+  const id = $li.data("id");
+  $li.css("background", "#ffe3e3")        // 체이닝: 색 변경 → 투명화 → 접기
+     .animate({ opacity: 0 }, 200)
+     .slideUp(200, function () {
+       books = books.filter(b => b.id !== id);
+       render();
+     });
+});
 
   $("#filters").on("click", ".filter", function () {
     $(".filter").removeClass("active");

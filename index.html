@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>독서 기록장</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header><h1>📚 독서 기록장</h1></header>
+  <header>
+    <h1>📚 독서 기록장</h1>
+  </header>
 
   <main>
     <section class="card">
@@ -23,7 +27,10 @@
         <button type="submit">추가</button>
       </form>
     </section>
-
+    <section class="card">
+      <h2>독서 현황</h2>
+      <canvas id="statusChart" height="120"></canvas>
+    </section>
     <section class="card">
       <h2>내 책 목록</h2>
       <input type="text" id="search" placeholder="제목 검색">
@@ -34,10 +41,13 @@
         <button class="filter" data-status="완독">완독</button>
       </div>
       <ul id="book-list"></ul>
+      <div id="state-box"></div>
     </section>
   </main>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="script.js"></script>
 </body>
+
 </html>
