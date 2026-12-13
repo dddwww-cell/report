@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>독서 기록장</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>📚 독서 기록장</h1></header>
+
+  <main>
+    <section class="card">
+      <h2>책 추가</h2>
+      <form id="book-form">
+        <input type="text" id="title" placeholder="책 제목">
+        <input type="text" id="author" placeholder="저자">
+        <select id="status">
+          <option value="읽고 싶음">읽고 싶음</option>
+          <option value="읽는 중">읽는 중</option>
+          <option value="완독">완독</option>
+        </select>
+        <button type="submit">추가</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>내 책 목록</h2>
+      <input type="text" id="search" placeholder="제목 검색">
+      <div id="filters">
+        <button class="filter active" data-status="all">전체</button>
+        <button class="filter" data-status="읽고 싶음">읽고 싶음</button>
+        <button class="filter" data-status="읽는 중">읽는 중</button>
+        <button class="filter" data-status="완독">완독</button>
+      </div>
+      <ul id="book-list"></ul>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
