@@ -13,3 +13,8 @@ button:hover { background: #2f4ac0; }
 #book-list .info { flex: 1; }
 .badge { background: #dbe4ff; color: #3b5bdb; padding: 2px 8px; border-radius: 12px; font-size: 12px; }
 .delete { background: #fa5252; }
+#state-box { padding: 10px; border-radius: 6px; margin: 8px 0; display: none; }
+#state-box.loading { display: block; background: #fff3bf; }
+#state-box.error   { display: block; background: #ffe3e3; color: #c92a2a; }
+#state-box.empty   { display: block; background: #f1f3f5; }
+#state-box.success { display: block; background: #d3f9d8; color: #2b8a3e; }
